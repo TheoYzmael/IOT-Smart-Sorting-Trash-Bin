@@ -1,0 +1,39 @@
+---
+
+## 🚀 System Architecture
+
+The project is split into two primary layers:
+1.  **The Perception Layer (Python):** Orchestrates high-frequency frame capture, 4-zone image preprocessing, and Keras-based inference.
+2.  **The Actuation Layer (Arduino):** A low-latency firmware that translates serial commands into precise servo movements for physical sorting.
+
+## 🛠️ Tech Stack
+
+| Component | Technology |
+| :--- | :--- |
+| **Inference Engine** | TensorFlow / Keras |
+| **Vision Pipeline** | OpenCV (2x2 Grid Segmentation) |
+| **Firmware** | C++ / Arduino |
+| **Interface** | PySerial (Asynchronous Command Protocol) |
+
+## 📁 Project Structure
+
+* `open.py`: The main control loop. Handles GPU/CPU inference and logic for the 4-quadrant vision grid.
+* `arduino.ino`: Hardware firmware managing 4 high-torque servos on Pins 10-13.
+* `keras_model.h5`: Pre-trained MobileNetV2-based model optimized for waste classification.
+* `labels.txt`: Class mapping for Paper, Cans/Bottles, Bio, and Non-Bio waste.
+
+## 🔌 Hardware Configuration
+
+| Category | Quadrant | Servo Pin | Command (On/Off) |
+| :--- | :--- | :--- | :--- |
+| **Paper** | Top-Left | 13 | `A` / `a` |
+| **Cans & Bottles** | Top-Right | 12 | `B` / `b` |
+| **Bio-Waste** | Bottom-Left | 11 | `C` / `c` |
+| **Non-Bio** | Bottom-Right | 10 | `D` / `d` |
+
+## ⚙️ Installation & Usage
+
+1. **Firmware Deployment:** Flash `arduino.ino` to your Arduino Uno/Mega.
+2. **Environment Setup:**
+   ```bash
+   pip install opencv-python tensorflow numpy pyserial
