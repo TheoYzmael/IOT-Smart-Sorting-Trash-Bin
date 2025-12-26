@@ -1,0 +1,5 @@
+Paper
+Cans&Bottles
+Bio
+Non-Bio
+No Detection
